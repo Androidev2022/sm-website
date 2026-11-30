@@ -21,7 +21,9 @@ import {
 
 export const metadata = createPageMetadata(
   "Contact Us",
-  "Discuss your digital product, website, platform or growth challenge with SM Solutions. Connect with us on WhatsApp, email or call our team."
+  "Discuss your digital product, website, platform or growth challenge with SM Solutions. Connect with us on WhatsApp, email or call our team.",
+  "/contact",
+  ["contact SM Solutions", "hire digital agency", "project enquiry", "Kolkata digital agency"]
 );
 
 // ─── Contact details (edit here) ─────────────────────────────────────────────

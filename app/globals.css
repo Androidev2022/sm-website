@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  /* Light theme only: keep the same look when the device is in dark mode. */
+  color-scheme: only light;
   --background: #F3F2F9;
   --foreground: #16151A;
 }
@@ -12,12 +14,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 html {
   scroll-behavior: smooth;

@@ -4,7 +4,9 @@ import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = createPageMetadata(
   "FAQs",
-  "Find answers to common questions about SM Solutions' digital strategy, design, development and growth services."
+  "Find answers to common questions about SM Solutions' digital strategy, design, development and growth services.",
+  "/faq",
+  ["FAQs", "digital agency questions", "web development FAQ"]
 );
 
 const faqs = [

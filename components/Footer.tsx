@@ -64,7 +64,7 @@ export default function Footer() {
                   aria-label="SM Solutions home"
                   className="inline-flex mb-4"
                 >
-                  <Image src="/logo.png" alt="SM Solutions" width={135} height={84} className="h-14 w-auto" />
+                  <Image src="/sm-logo-light.png" alt="SM Solutions" width={600} height={332} className="h-16 w-auto" />
                 </Link>
                 <p className="text-[13px] text-slate-400 leading-relaxed max-w-sm lg:max-w-[240px]">
                   We build high-performance digital ecosystems that drive measurable growth for ambitious brands worldwide.

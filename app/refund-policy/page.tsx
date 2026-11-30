@@ -3,7 +3,9 @@ import LegalLayout, { CheckList, P, type LegalSection } from "@/components/legal
 
 export const metadata = createPageMetadata(
   "Cancellation & Refund Policy",
-  "Payment, cancellation, refund and late-fee terms for SM Solutions projects and services."
+  "Payment, cancellation, refund and late-fee terms for SM Solutions projects and services.",
+  "/refund-policy",
+  ["refund policy", "cancellation policy", "payment terms"]
 );
 
 const Term = ({ label, children }: { label: string; children: React.ReactNode }) => (

@@ -28,10 +28,10 @@ export default function Header() {
     (href === "/" ? pathname === "/" : [href, ...match].some((p) => pathname.startsWith(p)));
 
   return (
-    <header className="site-header w-full bg-white/85 backdrop-blur-[10px] border-b border-slate-100 sticky top-0 z-50">
+    <header className="site-header w-full bg-white border-b border-slate-100 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex justify-between items-center gap-4">
         <Link href="/" className="flex items-center flex-shrink-0" aria-label="SM Solutions home">
-          <Image src="/logo.png" alt="SM Solutions" width={135} height={84} priority className="h-10 sm:h-11 md:h-14 w-auto" />
+          <Image src="/sm-logo.png" alt="SM Solutions" width={600} height={332} priority className="h-12 md:h-[60px] w-auto" />
         </Link>
 
         <nav className="hidden lg:flex gap-6 xl:gap-9 text-[15px] font-medium text-slate-600">

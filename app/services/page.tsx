@@ -29,7 +29,9 @@ import {
 
 export const metadata = createPageMetadata(
   "Services",
-  "Strategy, experience, engineering and growth — integrated to design, build and scale digital ecosystems that perform."
+  "Strategy, experience, engineering and growth — integrated to design, build and scale digital ecosystems that perform.",
+  "/services",
+  ["digital services", "web development", "mobile app development", "UI/UX design", "cloud and DevOps", "digital marketing", "SEO"]
 );
 
 // ─── Colour accents (one per card, cycled) ───────────────────────────────────

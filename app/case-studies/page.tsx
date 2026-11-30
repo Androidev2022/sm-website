@@ -7,7 +7,9 @@ import { WHATSAPP_URL } from "@/lib/contact";
 
 export const metadata = createPageMetadata(
   "Case Studies",
-  "Real results, real impact. Explore how SM Solutions drives measurable growth for e-commerce, SaaS, real estate and more."
+  "Real results, real impact. Explore how SM Solutions drives measurable growth for e-commerce, SaaS, real estate and more.",
+  "/case-studies",
+  ["case studies", "digital marketing results", "e-commerce growth", "client success stories"]
 );
 
 const heroStats = [

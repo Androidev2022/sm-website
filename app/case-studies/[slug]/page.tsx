@@ -29,8 +29,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const cs = getCaseStudy(slug);
-  if (!cs) return createPageMetadata("Case Study", "Explore a digital growth case study from SM Solutions.");
-  return createPageMetadata(cs.heroTitle, cs.heroDescription);
+  if (!cs) return createPageMetadata("Case Study", "Explore a digital growth case study from SM Solutions.", `/case-studies/${slug}`);
+  return createPageMetadata(cs.heroTitle, cs.heroDescription, `/case-studies/${slug}`, [
+    `${cs.client} case study`,
+    cs.industry,
+    "digital growth case study",
+  ]);
 }
 
 type StoryKey = keyof CaseStudy["story"];

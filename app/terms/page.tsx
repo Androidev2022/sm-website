@@ -3,7 +3,9 @@ import LegalLayout, { CheckList, H3, NumberList, P, type LegalSection } from "@/
 
 export const metadata = createPageMetadata(
   "Terms of Service",
-  "Project, digital marketing, annual maintenance and process terms for SM Solutions engagements."
+  "Project, digital marketing, annual maintenance and process terms for SM Solutions engagements.",
+  "/terms",
+  ["terms of service", "terms and conditions", "project terms"]
 );
 
 const SUPPORT_EMAIL = "support@smsolutions.in";

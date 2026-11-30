@@ -3,7 +3,9 @@ import LegalLayout, { CheckList, P, type LegalSection } from "@/components/legal
 
 export const metadata = createPageMetadata(
   "Privacy Policy",
-  "How SM Solutions collects, uses and protects the personal information you share with us."
+  "How SM Solutions collects, uses and protects the personal information you share with us.",
+  "/privacy-policy",
+  ["privacy policy", "data protection"]
 );
 
 const sections: LegalSection[] = [
