@@ -65,8 +65,8 @@ const clients: Client[] = [
     { name: "Poshan Mantra", logo: L("poshan-mantra"), industry: "Healthcare" },
     { name: "Centum Learning", logo: L("centum-learning"), industry: "Education" },
     { name: "E-Tex", logo: L("etex"), industry: "Manufacturing" },
-    { name: "Batras Mart", logo: L("batras-mart"), industry: "Consumer & FMCG" },
-    { name: "Fashion Gallery", logo: L("fashion-gallery"), industry: "Consumer & FMCG" },
+    { name: "Batras Mart", logo: L("batras-mart"), industry: "Consumer & FMCG", tall: true },
+    { name: "Fashion Gallery", logo: L("fashion-gallery"), industry: "Consumer & FMCG", tall: true },
     { name: "Hari Darshan", logo: L("hari-darshan"), industry: "Consumer & FMCG" },
     { name: "Elite Global", logo: L("elite-global"), industry: "Real Estate" },
     // ── New in your logo pack (not in the design) ──
