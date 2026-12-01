@@ -1,5 +1,6 @@
 import { WHATSAPP_URL } from "@/lib/contact";
 import { createPageMetadata } from "@/lib/page-metadata";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -41,37 +42,37 @@ const channels: {
   accent: string;
   bar: string;
 }[] = [
-  {
-    icon: CalendarDays,
-    title: "Connect With Us",
-    desc: "Message us on WhatsApp to discuss your goals, explore ideas and outline possible next steps.",
-    cta: "Connect With Us",
-    href: WHATSAPP_URL,
-    tint: "bg-blue-50 text-blue-600",
-    accent: "text-blue-600",
-    bar: "bg-blue-500",
-  },
-  {
-    icon: Mail,
-    title: "Email Our Team",
-    desc: "Share a brief note about what you're looking to build or improve, and our team will get back to you.",
-    cta: "Email Our Team",
-    href: `mailto:${EMAIL}`,
-    tint: "bg-violet-50 text-violet-600",
-    accent: "text-violet-600",
-    bar: "bg-violet-500",
-  },
-  {
-    icon: Phone,
-    title: "Call Our Team",
-    desc: "Speak with our team directly for a quick discussion about your requirements and how we can help.",
-    cta: "Call Our Team",
-    href: `tel:${PHONE_TEL}`,
-    tint: "bg-emerald-50 text-emerald-600",
-    accent: "text-emerald-600",
-    bar: "bg-emerald-500",
-  },
-];
+    {
+      icon: CalendarDays,
+      title: "Connect With Us",
+      desc: "Message us on WhatsApp to discuss your goals, explore ideas and outline possible next steps.",
+      cta: "Connect With Us",
+      href: WHATSAPP_URL,
+      tint: "bg-blue-50 text-blue-600",
+      accent: "text-blue-600",
+      bar: "bg-blue-500",
+    },
+    {
+      icon: Mail,
+      title: "Email Our Team",
+      desc: "Share a brief note about what you're looking to build or improve, and our team will get back to you.",
+      cta: "Email Our Team",
+      href: `mailto:${EMAIL}`,
+      tint: "bg-violet-50 text-violet-600",
+      accent: "text-violet-600",
+      bar: "bg-violet-500",
+    },
+    {
+      icon: Phone,
+      title: "Call Our Team",
+      desc: "Speak with our team directly for a quick discussion about your requirements and how we can help.",
+      cta: "Call Our Team",
+      href: `tel:${PHONE_TEL}`,
+      tint: "bg-emerald-50 text-emerald-600",
+      accent: "text-emerald-600",
+      bar: "bg-emerald-500",
+    },
+  ];
 
 const startingPoints: { icon: LucideIcon; title: string; desc: string }[] = [
   { icon: Rocket, title: "Build something new", desc: "A digital product, platform or business website from the ground up." },
@@ -132,43 +133,19 @@ function HeroArt() {
   );
 }
 
-// ─── Location illustration: isometric-ish city map with a pin ───────────────
+// ─── Location illustration: India map ───────────────────────────────────────
 function MapArt() {
   return (
-    <div className="relative w-full h-full min-h-[180px]" aria-hidden="true">
-      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 w-full h-full">
-        <defs>
-          <linearGradient id="map-fade" x1="0" x2="1">
-            <stop offset="0%" stopColor="#EEF4FF" stopOpacity="1" />
-            <stop offset="35%" stopColor="#EEF4FF" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <g transform="skewX(-20) translate(60 0)">
-          {Array.from({ length: 6 }).map((_, r) =>
-            Array.from({ length: 9 }).map((_, c) => (
-              <rect
-                key={`${r}-${c}`}
-                x={c * 46}
-                y={r * 36}
-                width={38}
-                height={28}
-                rx={3}
-                fill={(r + c) % 4 === 0 ? "#C7D7FE" : "#DCE6FF"}
-                opacity={0.9}
-              />
-            ))
-          )}
-          <path d="M-20 120 C 80 100, 180 140, 420 90" stroke="#fff" strokeWidth="8" fill="none" />
-          <path d="M200 -10 L 230 210" stroke="#fff" strokeWidth="6" fill="none" />
-        </g>
-        <rect width="400" height="200" fill="url(#map-fade)" />
-      </svg>
-
-      {/* pin with pulse */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[70%]">
-        <div className="absolute left-1/2 top-[85%] -translate-x-1/2 w-24 h-8 rounded-[50%] bg-blue-500/20 animate-ping" />
-        <div className="absolute left-1/2 top-[85%] -translate-x-1/2 w-16 h-5 rounded-[50%] bg-blue-500/30" />
-        <MapPin size={64} className="relative text-blue-600 fill-blue-500 drop-shadow-[0_10px_16px_rgba(37,99,235,0.45)]" stroke="white" strokeWidth={1.5} />
+    <div className="relative flex items-center justify-center p-6 md:p-8 min-h-[260px]" aria-hidden="true">
+      <div className="absolute inset-[15%] rounded-full bg-blue-400/15 blur-3xl" />
+      <div className="relative h-[240px] sm:h-[280px] md:h-[320px] aspect-[612/696]">
+        <Image
+          src="/india-map.svg"
+          alt=""
+          fill
+          unoptimized
+          className="object-contain drop-shadow-[0_12px_24px_rgba(37,99,235,0.15)]"
+        />
       </div>
     </div>
   );

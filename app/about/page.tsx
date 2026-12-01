@@ -15,6 +15,18 @@ import {
   Puzzle,
   Handshake,
   Award,
+  Compass,
+  PenTool,
+  Code,
+  Smartphone,
+  Cloud,
+  Search,
+  Layers,
+  Users,
+  Building2,
+  Globe,
+  MapPin,
+  ArrowRight,
 } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/contact";
 
@@ -84,6 +96,58 @@ const TESTIMONIALS = [
   { name: "Sophia", city: "Seattle" },
   { name: "Amelia", city: "Boston" },
 ].map((t) => ({ ...t, text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore" }));
+
+// ── New sections data ────────────────────────────────────────────────────────
+const WHO_WE_ARE = [
+  "SM Solutions is a digital consulting and engineering company working at the intersection of business strategy, design and technology.",
+  "We partner with businesses to understand their challenges, identify opportunities and translate ideas into practical digital solutions — from websites and mobile applications to enterprise platforms, custom software and connected digital ecosystems.",
+  "Our approach combines strategic thinking, thoughtful design and engineering expertise. Whether building a new product, modernising an existing platform or supporting ongoing digital growth, we focus on creating solutions that work for businesses and the people who use them.",
+  "We believe technology should do more than function. It should simplify complexity, improve experiences and create measurable value.",
+];
+
+const VISION = {
+  title: "To be a trusted digital transformation and engineering partner for businesses building what comes next.",
+  text: "We aspire to create lasting partnerships, deliver technology that makes a difference and continuously evolve alongside the businesses and industries we serve.",
+};
+
+// Each card links to the Services page — swap href for a specific service URL if needed
+const CAPABILITIES = [
+  { no: "01", icon: Compass, title: "Strategy & Consulting", text: "Business analysis, digital strategy, product discovery, technology consulting and solution architecture.", href: "/services" },
+  { no: "02", icon: PenTool, title: "Experience & Product Design", text: "UX research, product strategy, UI/UX design, wireframing, prototyping and design systems.", href: "/services" },
+  { no: "03", icon: Code, title: "Digital Engineering", text: "Websites, e-commerce platforms, enterprise applications, SaaS products and custom software.", href: "/services" },
+  { no: "04", icon: Smartphone, title: "Mobile & Connected Experiences", text: "Android and iOS applications, cross-platform development, APIs and connected digital experiences.", href: "/services" },
+  { no: "05", icon: Cloud, title: "Cloud & Infrastructure", text: "Cloud deployment, DevOps, infrastructure management, performance optimisation and ongoing maintenance.", href: "/services" },
+  { no: "06", icon: TrendingUp, title: "Digital Growth & Optimisation", text: "SEO, digital marketing, analytics, conversion optimisation and continuous improvement.", href: "/services" },
+];
+
+const APPROACH = [
+  { icon: Search, title: "Understand", text: "We start by understanding your business, objectives, users and challenges." },
+  { icon: Layers, title: "Strategise", text: "We identify opportunities, define priorities and establish the right solution direction." },
+  { icon: Code, title: "Design & Engineer", text: "We translate the strategy into intuitive experiences and reliable digital solutions." },
+  { icon: Rocket, title: "Launch & Evolve", text: "We deploy, optimise and support solutions as business requirements evolve." },
+];
+
+const EXPERIENCE = [
+  { icon: Building2, title: "Cross-Industry Experience", text: "Working across different business sectors, operating models and organisational needs." },
+  { icon: Layers, title: "End-to-End Delivery", text: "Strategy, design, engineering, deployment and ongoing optimisation." },
+  { icon: Users, title: "Flexible Team Structure", text: "An in-house core supported by specialist expertise." },
+  { icon: Globe, title: "Global Client & Workflow Engagement", text: "India-based delivery serving businesses across markets — from focused digital initiatives to complex, multi-phase programmes, with support beyond initial delivery." },
+];
+
+const TEAM_MODEL = [
+  { icon: Users, title: "In-House Core Team", sub: "Strategy • Design • Engineering" },
+  { icon: Layers, title: "Specialist Resources", sub: "Domain & technology expertise" },
+  { icon: Handshake, title: "Trusted Partners", sub: "Extended capabilities when needed" },
+];
+
+// Only approved client logos (same files as the Portfolio page)
+const CLIENT_LOGOS = [
+  { name: "Tefal", logo: "/portfolio/brands/tefal.png", size: "h-7 md:h-8" },
+  { name: "Del Monte", logo: "/portfolio/brands/delmonte.png", size: "h-11 md:h-12" },
+  { name: "Maharaja Whiteline", logo: "/portfolio/brands/maharaja.png", size: "h-9 md:h-10" },
+  { name: "LMHI", logo: "/logos/lmhi.webp", size: "h-8 md:h-9" },
+  { name: "Ayana Properties", logo: "/portfolio/brands/ayana.png", size: "h-9 md:h-10" },
+];
 
 // ── Small pieces ─────────────────────────────────────────────────────────────
 function useInView<T extends HTMLElement>(threshold = 0.2) {
@@ -173,6 +237,14 @@ function Counter({ s, start }: { s: Stat; start: boolean }) {
       {s.suffix}
     </>
   );
+}
+
+// Image that hides itself if the file is missing
+function SafeImg(props: React.ImgHTMLAttributes<HTMLImageElement>) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+  return <img {...props} onError={() => setFailed(true)} />;
 }
 
 // Brand icons for team socials (lucide no longer ships brand logos)
@@ -300,6 +372,10 @@ export default function AboutUsPage() {
         .team-card:hover .team-photo{transform:translateY(-6px);box-shadow:0 18px 40px rgba(88,96,160,.22);}
         @keyframes tIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
         .t-in{animation:tIn .5s cubic-bezier(.22,1,.36,1) both;}
+        @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+        .float-y{animation:floatY 5s ease-in-out infinite;}
+        .float-y.d2{animation-delay:1.2s;}
+        .float-y.d3{animation-delay:2.4s;}
       `}</style>
 
       <div id="ab-scroll-bar" style={{ width: `${scrollProgress * 100}%` }} />
@@ -349,7 +425,7 @@ export default function AboutUsPage() {
                   className="magnetic inline-flex items-center rounded-md px-6 py-3 text-[15px] font-medium bg-white shadow-[0_6px_18px_rgba(88,96,160,0.12)] hover:text-blue-600"
                   style={{ color: C.heading }}
                 >
-                  Book a Strategy Call
+                  Contact With Us
                 </a>
               </div>
             </div>
@@ -406,6 +482,51 @@ export default function AboutUsPage() {
         </div>
       </section>
 
+      {/* ── WHO WE ARE (new) ─────────────────────────────────────────────── */}
+      <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-12">
+        <Reveal>
+          <div className={`${card} p-6 md:p-10 grid md:grid-cols-[1.15fr_1fr] gap-10 items-center`}>
+            <div>
+              <Eyebrow>Who We Are</Eyebrow>
+              <h2 className="font-heading mt-4 text-[28px] md:text-[34px] font-semibold leading-[1.35]" style={{ color: C.heading }}>
+                Technology That Solves Problems.
+                <br />
+                Partnerships That Create <span style={{ color: C.blue }}>Progress.</span>
+              </h2>
+              {WHO_WE_ARE.map((t) => (
+                <p key={t.slice(0, 20)} className="mt-4 text-[15px] leading-relaxed" style={{ color: C.body }}>{t}</p>
+              ))}
+            </div>
+
+            {/* Light illustration in the page's blue palette */}
+            <div aria-hidden className="relative h-[260px] md:h-[340px]">
+              <div className="absolute inset-[8%] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(147,197,253,.45), rgba(243,244,252,0))" }} />
+              <div className="float-y absolute left-[6%] top-[30%] w-[52%] rounded-2xl bg-white shadow-[0_18px_40px_rgba(88,96,160,0.16)] p-4">
+                <div className="h-2 w-16 rounded bg-blue-100" />
+                <div className="mt-3 grid grid-cols-[1fr_2fr] gap-3">
+                  <div className="h-14 rounded-lg bg-[#F1F5FF]" />
+                  <div className="space-y-2">
+                    <div className="h-2 rounded bg-slate-100" />
+                    <div className="h-2 w-4/5 rounded bg-slate-100" />
+                    <div className="h-2 w-3/5 rounded bg-slate-100" />
+                  </div>
+                </div>
+              </div>
+              <div className="float-y d2 absolute left-[38%] top-[6%] w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-[0_12px_30px_rgba(59,130,246,0.35)]" style={{ background: C.blue }}>
+                <Code size={24} />
+              </div>
+              <div className="float-y d3 absolute right-[4%] top-[42%] w-[38%] rounded-2xl bg-white shadow-[0_18px_40px_rgba(88,96,160,0.16)] p-4">
+                <div className="flex items-end gap-1.5 h-16">
+                  {[35, 55, 45, 75, 95].map((h) => (
+                    <div key={h} className="flex-1 rounded-t" style={{ height: `${h}%`, background: h > 70 ? C.blue : "#C9D8F5" }} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* ── MISSION ───────────────────────────────────────────────────────── */}
       <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-12">
         <Reveal>
@@ -435,6 +556,20 @@ export default function AboutUsPage() {
             <div className="rounded-2xl overflow-hidden aspect-[16/9] md:aspect-auto md:h-[300px] bg-slate-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/mask_group.png" alt="Our office workspace" className="img-zoom w-full h-full object-cover" />
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Vision (new) */}
+        <Reveal delay={100} className="mt-8">
+          <div className={`${card} p-6 md:p-8 grid sm:grid-cols-[auto_1fr] gap-5 items-start`}>
+            <span className="w-12 h-12 rounded-xl bg-[#F1F5FF] flex items-center justify-center">
+              <Eye size={24} strokeWidth={1.5} style={{ color: C.blue }} />
+            </span>
+            <div>
+              <Eyebrow>Our Vision</Eyebrow>
+              <h3 className="font-heading mt-3 text-[20px] md:text-[22px] font-semibold leading-snug" style={{ color: C.heading }}>{VISION.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed max-w-[720px]" style={{ color: C.body }}>{VISION.text}</p>
             </div>
           </div>
         </Reveal>
@@ -493,6 +628,159 @@ export default function AboutUsPage() {
         </Reveal>
       </section>
 
+      {/* ── CAPABILITIES (new) ───────────────────────────────────────────── */}
+      <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-20">
+        <Reveal className="grid md:grid-cols-2 gap-6 items-end">
+          <div>
+            <Eyebrow>What We Bring to the Table</Eyebrow>
+            <h2 className="font-heading mt-3 text-[28px] md:text-[34px] font-semibold leading-[1.3]" style={{ color: C.heading }}>
+              From Business Challenges to <span style={{ color: C.blue }}>Digital Solutions.</span>
+            </h2>
+          </div>
+          <p className="text-[15px] leading-relaxed" style={{ color: C.body }}>
+            Our capabilities span the complete digital lifecycle — from identifying opportunities and shaping ideas to engineering, launching and continuously improving digital solutions.
+          </p>
+        </Reveal>
+
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {CAPABILITIES.map((c, i) => (
+            <Reveal key={c.title} delay={i * 70} className="h-full">
+              <Link href={c.href} className={`lift group ${card} p-6 h-full flex flex-col`}>
+                <div className="flex items-center justify-between">
+                  <span className="w-11 h-11 rounded-xl bg-[#F1F5FF] flex items-center justify-center">
+                    <c.icon size={22} strokeWidth={1.5} style={{ color: C.blue }} />
+                  </span>
+                  <span className="font-heading text-[13px] font-semibold text-slate-300">{c.no}</span>
+                </div>
+                <p className="font-heading mt-5 text-[16px] font-semibold" style={{ color: C.heading }}>{c.title}</p>
+                <p className="mt-2 text-[13.5px] leading-relaxed flex-1" style={{ color: C.muted }}>{c.text}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium transition-all group-hover:gap-2" style={{ color: C.blue }}>
+                  Learn more <ArrowRight size={14} />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ── HOW WE WORK (new) ────────────────────────────────────────────── */}
+      <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-20">
+        <Reveal className="max-w-[640px]">
+          <Eyebrow>Our Approach</Eyebrow>
+          <h2 className="font-heading mt-3 text-[28px] md:text-[34px] font-semibold leading-[1.3]" style={{ color: C.heading }}>
+            Think Strategically. Build Thoughtfully. <span style={{ color: C.blue }}>Grow Continuously.</span>
+          </h2>
+          <p className="mt-4 text-[15px] leading-relaxed" style={{ color: C.body }}>
+            Every engagement begins with understanding the business behind the brief. We combine strategic thinking, collaborative design and disciplined engineering to move from ideas to working solutions.
+          </p>
+        </Reveal>
+
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {APPROACH.map((a, i) => (
+            <Reveal key={a.title} delay={i * 90} className="relative h-full">
+              <div className={`lift ${card} p-6 h-full`}>
+                <div className="flex items-center gap-3">
+                  <span className="w-10 h-10 rounded-full flex items-center justify-center text-white ring-4 ring-blue-100" style={{ background: C.blue }}>
+                    <a.icon size={18} />
+                  </span>
+                  <span className="font-heading text-[13px] font-semibold" style={{ color: C.muted }}>Step {i + 1}</span>
+                </div>
+                <p className="font-heading mt-5 text-[16px] font-semibold" style={{ color: C.heading }}>{a.title}</p>
+                <p className="mt-2 text-[13.5px] leading-relaxed" style={{ color: C.muted }}>{a.text}</p>
+              </div>
+              {i < APPROACH.length - 1 && (
+                <ChevronRight aria-hidden size={20} className="hidden lg:block absolute top-1/2 -right-[17px] -translate-y-1/2 z-10" style={{ color: C.blue }} />
+              )}
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal>
+          <p className="mt-8 text-center text-[14px]" style={{ color: C.body }}>
+            We can engage at any stage — from early discovery to engineering an already-defined requirement.
+          </p>
+        </Reveal>
+      </section>
+
+      {/* ── OUR EXPERIENCE (new, qualitative) ────────────────────────────── */}
+      <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-20">
+        <Reveal>
+          <div className={`${card} p-6 md:p-10 grid lg:grid-cols-[1fr_1.3fr] gap-10`}>
+            <div className="lg:border-r lg:border-slate-200 lg:pr-10">
+              <Eyebrow>Our Experience</Eyebrow>
+              <h2 className="font-heading mt-3 text-[26px] md:text-[30px] font-semibold leading-[1.3]" style={{ color: C.heading }}>
+                Built on Experience. <span style={{ color: C.blue }}>Designed for What Comes Next.</span>
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed" style={{ color: C.body }}>
+                Our experience comes from working with businesses at different stages of digital maturity — helping them establish their digital presence, build custom platforms, modernise operations and develop new technology capabilities.
+              </p>
+              <p className="mt-3 text-[15px] leading-relaxed" style={{ color: C.body }}>
+                We bring together business understanding, multidisciplinary expertise and flexible delivery capabilities to solve challenges across the digital lifecycle.
+              </p>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-x-8 gap-y-7 content-center">
+              {EXPERIENCE.map((e) => (
+                <div key={e.title} className="flex gap-3">
+                  <e.icon size={26} strokeWidth={1.4} className="shrink-0 mt-0.5" style={{ color: C.blue }} />
+                  <div>
+                    <p className="text-[15px] font-semibold" style={{ color: C.heading }}>{e.title}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed" style={{ color: C.muted }}>{e.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ── TEAM MODEL (new) ─────────────────────────────────────────────── */}
+      <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-16">
+        <Reveal>
+          <div className={`${card} p-6 md:p-10 grid lg:grid-cols-2 gap-10 items-center`}>
+            <div>
+              <Eyebrow>How We&apos;re Structured</Eyebrow>
+              <h2 className="font-heading mt-3 text-[26px] md:text-[30px] font-semibold leading-[1.3]" style={{ color: C.heading }}>
+                An In-House Core. Extended Expertise. <span style={{ color: C.blue }}>Flexible Delivery.</span>
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed" style={{ color: C.body }}>
+                SM Solutions operates through an in-house team supported by specialist resources and trusted partners. This flexible delivery model allows us to assemble multidisciplinary teams around the specific requirements of each engagement — bringing together the right expertise across strategy, design, engineering and technology.
+              </p>
+              <p className="mt-3 text-[15px] leading-relaxed" style={{ color: C.body }}>
+                Our team remains aligned throughout official working hours through structured communication, collaboration tools, regular coordination and work tracking.
+              </p>
+            </div>
+
+            {/* Delivery-model diagram */}
+            <div aria-label="Delivery model: in-house core team, specialist resources and trusted partners form deployable multidisciplinary teams">
+              <div className="flex items-center gap-4 sm:gap-6">
+                <div className="flex-1 space-y-4">
+                  {TEAM_MODEL.map((n) => (
+                    <div key={n.title} className="flex items-center gap-3 rounded-full bg-[#F1F5FF] pl-2 pr-4 py-2">
+                      <span className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-white" style={{ background: C.blue }}>
+                        <n.icon size={16} />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[13.5px] font-semibold" style={{ color: C.heading }}>{n.title}</span>
+                        <span className="block text-[11.5px]" style={{ color: C.muted }}>{n.sub}</span>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <ChevronRight aria-hidden size={22} className="shrink-0" style={{ color: C.blue }} />
+                <div className="pulse-dot shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white ring-8 ring-blue-50 shadow-[0_12px_30px_rgba(88,96,160,0.18)] flex items-center justify-center text-center">
+                  <span className="font-heading text-[14px] font-semibold leading-tight" style={{ color: C.heading }}>SM<br />Solutions</span>
+                </div>
+              </div>
+              <div className="mt-6 flex items-center justify-center gap-3 rounded-full border border-blue-100 bg-white px-5 py-3 shadow-[0_6px_18px_rgba(88,96,160,0.08)]">
+                <Users size={18} style={{ color: C.blue }} />
+                <span className="text-[13.5px] font-semibold" style={{ color: C.heading }}>Deployable Multidisciplinary Teams</span>
+                <span className="hidden sm:inline text-[12px]" style={{ color: C.muted }}>— shaped to your scope and scale</span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* ── TEAM ──────────────────────────────────────────────────────────── */}
       <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-20">
         <Reveal className="text-center">
@@ -530,6 +818,33 @@ export default function AboutUsPage() {
         </div>
       </section>
 
+      {/* ── CLIENTS & PARTNERS (new teaser) ──────────────────────────────── */}
+      <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-20">
+        <Reveal className="text-center max-w-[680px] mx-auto">
+          <Eyebrow center>Trusted Relationships</Eyebrow>
+          <h2 className="font-heading mt-3 text-[28px] md:text-[34px] font-semibold leading-[1.3]" style={{ color: C.heading }}>
+            Built on Partnerships. <span style={{ color: C.blue }}>Strengthened Through Delivery.</span>
+          </h2>
+          <p className="mt-4 text-[15px] leading-relaxed" style={{ color: C.body }}>
+            Over the years, we&apos;ve had the opportunity to work with businesses across industries, helping them address digital challenges, build new capabilities and move their ideas forward.
+          </p>
+        </Reveal>
+        <Reveal delay={100}>
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            {CLIENT_LOGOS.map((b) => (
+              <div key={b.name} className={`lift ${card} h-24 flex items-center justify-center px-6`}>
+                <SafeImg src={b.logo} alt={b.name} title={b.name} className={`${b.size} w-auto max-w-[140px] object-contain`} />
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Link href="/clients" className="inline-flex items-center gap-1.5 text-[15px] font-medium transition-all hover:gap-2.5" style={{ color: C.blue }}>
+              Explore Our Clientele <ArrowRight size={16} />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+
       {/* ── TESTIMONIALS ─────────────────────────────────────────────────── */}
       <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-24">
         <Reveal className="text-center">
@@ -563,6 +878,63 @@ export default function AboutUsPage() {
             />
           ))}
         </div>
+      </section>
+
+      {/* ── LOCATION (new) ───────────────────────────────────────────────── */}
+      <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-12">
+        <Reveal>
+          <div className={`${card} p-6 md:p-8 grid md:grid-cols-[auto_1fr] gap-5 items-start`}>
+            <span className="w-12 h-12 rounded-xl bg-[#F1F5FF] flex items-center justify-center">
+              <MapPin size={24} strokeWidth={1.5} style={{ color: C.blue }} />
+            </span>
+            <div>
+              <h2 className="font-heading text-[22px] md:text-[24px] font-semibold" style={{ color: C.heading }}>
+                India-Based. <span style={{ color: C.blue }}>Globally Connected.</span>
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed" style={{ color: C.body }}>
+                SM Solutions operates from India, working with businesses across markets through a flexible delivery model that combines in-house expertise, specialist resources and collaborative partnerships.
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed" style={{ color: C.body }}>
+                We work across geographies, adapting our approach to the needs of each client, project and business environment.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ── FINAL CTA (new) ──────────────────────────────────────────────── */}
+      <section className="max-w-[1180px] mx-auto px-6 md:px-10 pb-24">
+        <Reveal>
+          <div
+            className="relative overflow-hidden rounded-[24px] px-6 py-10 md:px-12 md:py-12 grid md:grid-cols-[1.4fr_auto] gap-8 items-center shadow-[0_20px_50px_rgba(59,130,246,0.30)]"
+            style={{ background: "linear-gradient(120deg, #2F6FE4 0%, #3B82F6 55%, #60A5FA 100%)" }}
+          >
+            <div aria-hidden className="absolute -right-20 -top-24 w-72 h-72 rounded-full bg-white/10" />
+            <div className="relative">
+              <h2 className="font-heading text-[26px] md:text-[32px] font-semibold text-white leading-tight">Let&apos;s Build What&apos;s Next, Together.</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-blue-50 max-w-[560px]">
+                Whether you&apos;re starting with an idea, solving a complex business challenge or looking to evolve an existing digital platform, we&apos;re ready to explore what&apos;s possible.
+              </p>
+            </div>
+            <div className="relative flex flex-wrap gap-3">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="magnetic inline-flex items-center gap-2 rounded-md bg-white px-6 py-3 text-[15px] font-medium hover:brightness-95"
+                style={{ color: C.blueDark }}
+              >
+                Book a Strategy Call <ArrowRight size={16} />
+              </a>
+              <Link
+                href="/portfolio"
+                className="magnetic inline-flex items-center gap-2 rounded-md border border-white/70 px-6 py-3 text-[15px] font-medium text-white hover:bg-white/10"
+              >
+                Explore Our Work <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

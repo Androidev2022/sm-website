@@ -13,7 +13,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 // ─── Content ─────────────────────────────────────────────────────────────────
-type Category = "Web & Digital" | "Mobile Apps" | "Branding & Identity" | "Social & Campaigns" | "Print & Creative";
+type Category = "Product Engineering" | "Web Apps" | "Mobile Apps";
 
 type Project = {
     title: string;
@@ -23,29 +23,26 @@ type Project = {
     href: string;
 };
 
-const filters: ("All Work" | Category)[] = [
-    "All Work",
-    "Web & Digital",
+const filters: Category[] = [
+    "Product Engineering",
+    "Web Apps",
     "Mobile Apps",
-    "Branding & Identity",
-    "Social & Campaigns",
-    "Print & Creative",
 ];
 
 // Project images live in /public/portfolio/ (cropped from the design)
 const projects: Project[] = [
-    { title: "Desire Entertainment", category: "Branding & Identity", image: "/portfolio/desire.jpg", gradient: "linear-gradient(135deg,#e5e7eb,#9ca3af)", href: "#" },
-    { title: "World of Foods", category: "Web & Digital", image: "/portfolio/world-of-foods.jpg", gradient: "linear-gradient(135deg,#f5f5f4,#d6d3d1)", href: "#" },
+    { title: "Desire Entertainment", category: "Product Engineering", image: "/portfolio/desire.jpg", gradient: "linear-gradient(135deg,#e5e7eb,#9ca3af)", href: "#" },
+    { title: "World of Foods", category: "Web Apps", image: "/portfolio/world-of-foods.jpg", gradient: "linear-gradient(135deg,#f5f5f4,#d6d3d1)", href: "#" },
     { title: "Omkara Guruji", category: "Mobile Apps", image: "/portfolio/omkara.jpg", gradient: "linear-gradient(135deg,#fafaf9,#e7e5e4)", href: "#" },
-    { title: "Batra's", category: "Social & Campaigns", image: "/portfolio/batras.jpg", gradient: "linear-gradient(135deg,#7dd3fc,#2563eb)", href: "#" },
-    { title: "India and Sustainability Standards", category: "Web & Digital", image: "/portfolio/iss.jpg", gradient: "linear-gradient(135deg,#f1f5f9,#cbd5e1)", href: "#" },
-    { title: "Certificate & Event Collateral", category: "Print & Creative", image: "/portfolio/certificate.jpg", gradient: "linear-gradient(135deg,#bbf7d0,#4ade80)", href: "#" },
-    { title: "Nitya Bajaj", category: "Branding & Identity", image: "/portfolio/nitya-bajaj.jpg", gradient: "linear-gradient(135deg,#e7d8c3,#a8896a)", href: "#" },
-    { title: "IEM Robotics", category: "Branding & Identity", image: "/portfolio/iem-robotics.jpg", gradient: "linear-gradient(135deg,#1e3a8a,#0f172a)", href: "#" },
-    { title: "HYT Engineering", category: "Branding & Identity", image: "/portfolio/hyt.jpg", gradient: "linear-gradient(135deg,#f1f5f9,#94a3b8)", href: "#" },
-    { title: "Learner Circles", category: "Web & Digital", image: "/portfolio/learner-circles.jpg", gradient: "linear-gradient(135deg,#e7e5e4,#a8a29e)", href: "#" },
-    { title: "Osmosis", category: "Web & Digital", image: "/portfolio/osmosis.jpg", gradient: "linear-gradient(135deg,#bfdbfe,#3b82f6)", href: "#" },
-    { title: "Good Health Store", category: "Web & Digital", image: "/portfolio/good-health.jpg", gradient: "linear-gradient(135deg,#ecfccb,#a3e635)", href: "#" },
+    { title: "Batra's", category: "Product Engineering", image: "/portfolio/batras.jpg", gradient: "linear-gradient(135deg,#7dd3fc,#2563eb)", href: "#" },
+    { title: "India and Sustainability Standards", category: "Web Apps", image: "/portfolio/iss.jpg", gradient: "linear-gradient(135deg,#f1f5f9,#cbd5e1)", href: "#" },
+    { title: "Certificate & Event Collateral", category: "Product Engineering", image: "/portfolio/certificate.jpg", gradient: "linear-gradient(135deg,#bbf7d0,#4ade80)", href: "#" },
+    { title: "Nitya Bajaj", category: "Product Engineering", image: "/portfolio/nitya-bajaj.jpg", gradient: "linear-gradient(135deg,#e7d8c3,#a8896a)", href: "#" },
+    { title: "IEM Robotics", category: "Product Engineering", image: "/portfolio/iem-robotics.jpg", gradient: "linear-gradient(135deg,#1e3a8a,#0f172a)", href: "#" },
+    { title: "HYT Engineering", category: "Product Engineering", image: "/portfolio/hyt.jpg", gradient: "linear-gradient(135deg,#f1f5f9,#94a3b8)", href: "#" },
+    { title: "Learner Circles", category: "Web Apps", image: "/portfolio/learner-circles.jpg", gradient: "linear-gradient(135deg,#e7e5e4,#a8a29e)", href: "#" },
+    { title: "Osmosis", category: "Web Apps", image: "/portfolio/osmosis.jpg", gradient: "linear-gradient(135deg,#bfdbfe,#3b82f6)", href: "#" },
+    { title: "Good Health Store", category: "Web Apps", image: "/portfolio/good-health.jpg", gradient: "linear-gradient(135deg,#ecfccb,#a3e635)", href: "#" },
 ];
 
 // Logos are trimmed & transparent; heights are tuned so they look visually balanced
@@ -67,14 +64,14 @@ function SafeImg(props: React.ImgHTMLAttributes<HTMLImageElement>) {
 
 export default function PortfolioPage() {
     const [scrollY, setScrollY] = useState(0);
-    const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>("All Work");
+    const [activeFilter, setActiveFilter] = useState<Category>("Product Engineering");
     const [query, setQuery] = useState("");
 
     const visibleProjects = useMemo(() => {
         const q = query.trim().toLowerCase();
         return projects.filter(
             (p) =>
-                (activeFilter === "All Work" || p.category === activeFilter) &&
+                p.category === activeFilter &&
                 (q === "" || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
         );
     }, [activeFilter, query]);
@@ -362,11 +359,11 @@ export default function PortfolioPage() {
                                 type="button"
                                 onClick={() => {
                                     setQuery("");
-                                    setActiveFilter("All Work");
+                                    setActiveFilter("Product Engineering");
                                 }}
                                 className="mt-5 inline-flex items-center gap-1 text-blue-600 font-semibold text-sm hover:gap-2 transition-all"
                             >
-                                Show all work <ArrowRight size={14} />
+                                Clear search <ArrowRight size={14} />
                             </button>
                         </div>
                     )}
