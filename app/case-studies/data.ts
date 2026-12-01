@@ -9,24 +9,34 @@ export type CaseStudy = {
   heroTitle: string;
   description: string;
   heroDescription: string;
-  image: string;
-  /** First 4 show on the listing card, all 5 show on the detail page */
+  /** Hero / card image. If missing, the client logo (or name) is shown instead. */
+  image?: string;
+  /** "cover" makes a full-page screenshot fill the card's image panel edge to edge */
+  imageFit?: "contain" | "cover";
+  /** Client logo, used when there is no project image */
+  logo?: string;
+  /**
+   * Results figures. First 4 show on the listing card, all show on the detail page.
+   * Leave empty until real, client-approved numbers are available — the block is hidden.
+   */
   metrics: { value: string; label: string }[];
-  duration: string;
+  duration?: string;
   services: string;
   client: string;
-  industry: string;
-  engagementType: string;
+  industry?: string;
+  engagementType?: string;
   liveUrl?: string;
   /** Optional long-form write-up (e.g. the full Tefal story) */
   fullStoryHref?: string;
-  story: {
+  /** Optional: the five story cards on the detail page. Hidden when missing. */
+  story?: {
     challenge: string;
     approach: string;
     solution: string;
     technology: string;
     results: string;
   };
+  /** Hidden on the detail page when empty */
   techStack: string[];
 };
 
@@ -72,80 +82,81 @@ export const caseStudies: CaseStudy[] = [
     techStack: ["React", "Next.js", "TypeScript", "Node.js", "MySQL", "AWS", "Cloudflare", "Redis", "Google Analytics", "Sentry"],
   },
   {
-    slug: "saas-lead-gen",
-    category: "SaaS",
-    tag: "SaaS",
+    // TODO: add results figures, industry, duration, story and tech stack.
+    slug: "ufs-unified-systems",
+    category: "Web & Mobile App",
+    tag: "Web & Mobile App",
     tagColor: "bg-violet-50 text-violet-600 border-violet-100",
-    title: "SaaS Lead Generation for a B2B Platform",
-    heroTitle: "Scaling Qualified Pipeline for a B2B SaaS Platform",
+    title: "Website & Mobile App for UFS Unified Systems",
+    heroTitle: "A Connected Web & Mobile Experience for UFS Unified Systems",
     description:
-      "Built a full-funnel acquisition engine with high-intent landing pages and paid campaigns that lowered acquisition costs while scaling qualified demos.",
+      "Designed and developed both the website and the mobile app for UFS Unified Systems, giving users one consistent experience across web and mobile.",
     heroDescription:
-      "A full-funnel acquisition engine that tripled qualified demos while cutting cost per lead for a fast-growing B2B platform.",
-    image: "/images/interface-showcase.png",
-    metrics: [
-      { value: "+230%", label: "Qualified Leads" },
-      { value: "+180%", label: "Demo Bookings" },
-      { value: "-40%", label: "Cost per Lead" },
-      { value: "+75%", label: "Pipeline Value" },
-      { value: "4.8/5", label: "Client Happiness" },
-    ],
-    duration: "4 Months",
-    services: "PPC, Landing Pages, Analytics",
-    client: "B2B SaaS Platform",
-    industry: "Software",
-    engagementType: "Growth Marketing",
-    story: {
-      challenge:
-        "High acquisition costs and low-intent traffic meant sales spent time on leads that never converted.",
-      approach:
-        "We mapped the buyer journey, identified high-intent segments and built a test-and-learn campaign plan.",
-      solution:
-        "Persona-led landing pages, paid search and retargeting tied together with clean conversion tracking.",
-      technology:
-        "Headless landing pages, CRM integration and analytics dashboards for real-time funnel visibility.",
-      results:
-        "More qualified demos at a lower cost, with a predictable, scalable pipeline.",
-    },
-    techStack: ["Next.js", "TypeScript", "HubSpot", "Google Ads", "LinkedIn Ads", "Google Analytics", "Vercel"],
+      "One brand, two platforms: a website and a companion mobile app designed and built together for a consistent experience everywhere.",
+    metrics: [],
+    image: "/case-studies/ufs.png",
+    imageFit: "cover",
+    services: "Website, Mobile App, UI/UX Design",
+    client: "UFS Unified Systems",
+    engagementType: "Web & App Development",
+    techStack: [],
   },
   {
-    slug: "local-seo",
-    category: "Real Estate",
-    tag: "Real Estate",
+    // TODO: add project image/logo, results figures, industry, duration, story and tech stack.
+    slug: "co-build",
+    category: "Web Development",
+    tag: "Web Development",
     tagColor: "bg-sky-50 text-sky-600 border-sky-100",
-    title: "Local SEO Success for a Real Estate Brand",
-    heroTitle: "Owning Local Search for a Multi-City Real Estate Brand",
+    title: "Digital Platform for Co Build",
+    heroTitle: "Building a Modern Digital Presence for Co Build",
     description:
-      "Dominated local search across key cities with optimised listings, location pages and review strategy — turning search visibility into site visits.",
+      "Planned, designed and developed Co Build's digital platform, built to present the brand clearly and grow with the business.",
     heroDescription:
-      "Location-first SEO that turned local search visibility into calls, enquiries and site visits across key cities.",
-    image: "/e_commarce_image.png",
-    metrics: [
-      { value: "+300%", label: "Local Visibility" },
-      { value: "+250%", label: "Calls & Enquiries" },
-      { value: "+120%", label: "Site Visits" },
-      { value: "+90%", label: "Review Rating" },
-      { value: "4.9/5", label: "Client Happiness" },
-    ],
-    duration: "5 Months",
-    services: "Local SEO, GMB, Reviews",
-    client: "Realty Group",
-    industry: "Real Estate",
-    engagementType: "Local SEO",
-    story: {
-      challenge:
-        "The brand was invisible in local map results, losing high-intent buyers to competitors in every city.",
-      approach:
-        "We audited listings city by city and prioritised the searches buyers actually make.",
-      solution:
-        "Optimised business profiles, location landing pages and a steady review-generation programme.",
-      technology:
-        "Structured data, fast location pages and call tracking to attribute every enquiry.",
-      results:
-        "Top-3 map rankings in key cities and a sharp rise in calls and site visits.",
-    },
-    techStack: ["WordPress", "Schema.org", "Google Business Profile", "Google Analytics", "Search Console", "CallRail"],
+      "A modern, scalable digital platform designed and developed to present Co Build clearly and support its growth.",
+    metrics: [],
+    services: "Design & Development",
+    client: "Co Build",
+    techStack: [],
+  },
+  {
+    // TODO: add results figures, duration, story and tech stack.
+    slug: "astrokama",
+    category: "Astrology & E-Learning",
+    tag: "Astrology & E-Learning",
+    tagColor: "bg-amber-50 text-amber-600 border-amber-100",
+    title: "Astrology Courses & Consultation Platform for Astrokama",
+    heroTitle: "An Astrology Learning & Consultation Platform for Astrokama",
+    description:
+      "Built Astrokama's website for KP astrologer Suvendu Paul, where students can enrol in astrology courses and visitors can book a personal consultation online.",
+    heroDescription:
+      "One platform for learning and guidance: astrology courses with a dedicated student corner, plus an online form to book a consultation with Astrologer Suvendu Paul.",
+    image: "/case-studies/astrokama.jpg",
+    imageFit: "cover",
+    metrics: [],
+    services: "Website, Course Platform, Consultation Booking",
+    client: "Astrokama",
+    industry: "Astrology & Spiritual Education",
+    engagementType: "Web Design & Development",
+    techStack: [],
+  },
+  {
+    // TODO: add project image, results figures, duration, story and tech stack.
+    slug: "maharaja-whiteline",
+    category: "Consumer Brand",
+    tag: "Consumer Brand",
+    tagColor: "bg-rose-50 text-rose-600 border-rose-100",
+    title: "Digital Experience for Maharaja Whiteline",
+    heroTitle: "Strengthening the Digital Presence of Maharaja Whiteline",
+    description:
+      "Partnered with Maharaja Whiteline to strengthen its digital presence, making products easier to discover and the brand easier to engage with online.",
+    heroDescription:
+      "A refreshed digital experience that helps customers discover Maharaja Whiteline's products and connect with the brand.",
+    logo: "/logos/maharaja.png",
+    metrics: [],
+    services: "Design & Development",
+    client: "Maharaja Whiteline",
+    industry: "Home Appliances",
+    techStack: [],
   },
 ];
 

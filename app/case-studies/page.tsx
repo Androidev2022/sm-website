@@ -7,7 +7,7 @@ import { WHATSAPP_URL } from "@/lib/contact";
 
 export const metadata = createPageMetadata(
   "Case Studies",
-  "Real results, real impact. Explore how SM Solutions drives measurable growth for e-commerce, SaaS, real estate and more.",
+  "Real results, real impact. Explore how SM Solutions delivers websites, mobile apps and digital experiences for brands like Tefal, UFS Unified Systems, Co Build, Astrokama and Maharaja Whiteline.",
   "/case-studies",
   ["case studies", "digital marketing results", "e-commerce growth", "client success stories"]
 );

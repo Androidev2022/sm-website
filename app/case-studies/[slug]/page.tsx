@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -18,6 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { caseStudies, getCaseStudy, type CaseStudy } from "../data";
+import CaseVisual from "../CaseVisual";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -32,12 +32,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cs) return createPageMetadata("Case Study", "Explore a digital growth case study from SM Solutions.", `/case-studies/${slug}`);
   return createPageMetadata(cs.heroTitle, cs.heroDescription, `/case-studies/${slug}`, [
     `${cs.client} case study`,
-    cs.industry,
+    ...(cs.industry ? [cs.industry] : []),
     "digital growth case study",
   ]);
 }
 
-type StoryKey = keyof CaseStudy["story"];
+type StoryKey = keyof NonNullable<CaseStudy["story"]>;
 
 const storySteps: {
   key: StoryKey;
@@ -61,11 +61,19 @@ export default async function CaseStudyPage({ params }: Props) {
   const cs = getCaseStudy(slug);
   if (!cs) notFound();
 
-  const info: { icon: LucideIcon; label: string; value: string; sub?: string }[] = [
-    { icon: Building2, label: "Client", value: cs.client },
-    { icon: House, label: "Industry", value: cs.industry },
-    { icon: CalendarClock, label: "Engagement", value: cs.duration, sub: cs.engagementType },
-  ];
+  const info = (
+    [
+      { icon: Building2, label: "Client", value: cs.client },
+      { icon: House, label: "Industry", value: cs.industry },
+      {
+        icon: CalendarClock,
+        label: "Engagement",
+        value: cs.duration ?? cs.engagementType,
+        sub: cs.duration ? cs.engagementType : undefined,
+      },
+    ] as { icon: LucideIcon; label: string; value?: string; sub?: string }[]
+  ).filter((it) => it.value);
+  const hasMetrics = cs.metrics.length > 0;
 
   return (
     <div className="bg-[#F7F9FC]">
@@ -101,24 +109,25 @@ export default async function CaseStudyPage({ params }: Props) {
                     View Live Site <ArrowUpRight size={16} />
                   </a>
                 )}
+                {cs.story && (
                 <a
                   href="#story"
                   className="inline-flex items-center justify-center gap-2 border border-blue-200 bg-white hover:border-blue-400 text-blue-700 px-6 py-3 rounded-lg font-semibold text-sm transition-colors"
                 >
                   Our Methodology <CircleArrowRight size={16} />
                 </a>
+                )}
               </div>
             </div>
 
             <div className="relative aspect-[16/10] w-full">
-              <Image
-                src={cs.image}
-                alt={`${cs.client} website on desktop and mobile`}
-                fill
-                priority
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="object-contain drop-shadow-xl"
-              />
+              {cs.image ? (
+                <CaseVisual c={cs} priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-contain drop-shadow-xl" />
+              ) : (
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-50 via-indigo-50 to-sky-50 border border-blue-100/60">
+                  <CaseVisual c={cs} priority sizes="(min-width: 1024px) 55vw, 100vw" />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -126,8 +135,10 @@ export default async function CaseStudyPage({ params }: Props) {
 
       {/* INFO + METRICS STRIP */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 border-b lg:border-b-0 lg:border-r border-slate-100">
+        <div className={`bg-white rounded-2xl border border-slate-100 shadow-sm grid ${hasMetrics ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]" : ""}`}>
+          <div
+            className={`grid grid-cols-1 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 ${info.length === 3 ? "sm:grid-cols-3" : info.length === 2 ? "sm:grid-cols-2" : ""} ${hasMetrics ? "border-b lg:border-b-0 lg:border-r border-slate-100" : ""}`}
+          >
             {info.map((it) => (
               <div key={it.label} className="flex items-center gap-3 px-5 py-4 sm:py-5">
                 <span className="w-9 h-9 rounded-lg bg-slate-50 text-slate-500 flex items-center justify-center flex-shrink-0">
@@ -141,6 +152,7 @@ export default async function CaseStudyPage({ params }: Props) {
               </div>
             ))}
           </div>
+          {hasMetrics && (
           <div className="grid grid-cols-2 sm:grid-cols-5">
             {cs.metrics.map((m, i) => (
               <div
@@ -152,10 +164,12 @@ export default async function CaseStudyPage({ params }: Props) {
               </div>
             ))}
           </div>
+          )}
         </div>
       </section>
 
       {/* STORY CARDS */}
+      {cs.story && (
       <section id="story" className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-10 scroll-mt-24">
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {storySteps.map((s, i) => (
@@ -169,15 +183,17 @@ export default async function CaseStudyPage({ params }: Props) {
                 </span>
                 {String(i + 1).padStart(2, "0")}. {s.label}
               </div>
-              <p className="mt-3 text-[13px] text-slate-600 leading-relaxed flex-1">{cs.story[s.key]}</p>
+              <p className="mt-3 text-[13px] text-slate-600 leading-relaxed flex-1">{cs.story?.[s.key]}</p>
               <span className={`absolute left-0 bottom-0 h-1 w-full ${s.bar}`} />
             </article>
           ))}
         </div>
       </section>
+      )}
 
       {/* TECH STACK */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-14 md:pb-20">
+      <section className={`max-w-7xl mx-auto px-4 sm:px-6 pb-14 md:pb-20 ${cs.story ? "" : "pt-8 md:pt-10"}`}>
+        {cs.techStack.length > 0 && (
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm px-5 py-4 flex flex-col md:flex-row md:items-center gap-4">
           <span className="text-[11px] font-bold tracking-wider uppercase text-slate-900 flex-shrink-0">Tech Stack</span>
           <ul className="flex flex-wrap gap-x-6 gap-y-3 flex-1">
@@ -194,6 +210,7 @@ export default async function CaseStudyPage({ params }: Props) {
             ))}
           </ul>
         </div>
+        )}
 
         <div className="mt-8 flex justify-center">
           <Link
