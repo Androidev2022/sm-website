@@ -230,7 +230,7 @@ function NumberedEyebrow({ n, children }: { n: string; children: React.ReactNode
     );
 }
 
-const SECTION = "relative z-[1] mx-auto max-w-[1800px] px-5 sm:px-6 lg:px-1 pt-14";
+const SECTION = "relative z-[1] mx-auto max-w-7xl px-4 sm:px-6 pt-14";
 
 export default function Page() {
     return (
@@ -241,7 +241,7 @@ export default function Page() {
             <CaseStudyEffects accentRgb="37, 99, 235" />
 
             {/* HERO */}
-            <section className="relative z-[1] mx-auto max-w-[1800px] px-5 sm:px-6 lg:px-1 pt-10">
+            <section className="relative z-[1] mx-auto max-w-7xl px-4 sm:px-6 pt-10">
                 <div className="grid gap-10 md:grid-cols-2 md:items-center">
                     <div className="hero-in">
                         <p className="text-xs font-bold tracking-widest text-blue-600">WEB &amp; MOBILE APP CASE STUDY</p>
@@ -562,7 +562,7 @@ export default function Page() {
                             <span className="text-[11px] font-bold tracking-wide text-blue-600">{visualCompare.after.tag}</span>
                         </div>
                         <div className="mb-4 rounded-xl border border-gray-100 p-5">
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 {visualCompare.after.items.map((item) => (
                                     <div key={item.name} className="flex items-center gap-2.5 rounded-lg bg-[#F7F7FA] p-2.5 transition-colors duration-300 hover:bg-[#EFEFF7]">
                                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-50">

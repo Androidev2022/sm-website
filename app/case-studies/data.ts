@@ -124,7 +124,7 @@ export const caseStudies: CaseStudy[] = [
     techStack: [],
   },
   {
-    // TODO: add results figures, duration, story and tech stack.
+    // TODO: add results figures and tech stack.
     slug: "astrokama",
     category: "Astrology & E-Learning",
     tag: "Astrology & E-Learning",
@@ -132,16 +132,17 @@ export const caseStudies: CaseStudy[] = [
     title: "Astrology Courses & Consultation Platform for Astrokama",
     heroTitle: "An Astrology Learning & Consultation Platform for Astrokama",
     description:
-      "Built Astrokama's website for KP astrologer Suvendu Paul, where students can enrol in astrology courses and visitors can book a personal consultation online.",
+      "Turned Astrokama's astrology website into one platform for consultation booking, astrology courses and student fees, articles and an online store, run from a single admin panel.",
     heroDescription:
       "One platform for learning and guidance: astrology courses with a dedicated student corner, plus an online form to book a consultation with Astrologer Suvendu Paul.",
     image: "/case-studies/astrokama.jpg",
     imageFit: "cover",
     metrics: [],
-    services: "Website, Course Platform, Consultation Booking",
+    services: "Website, LMS, Booking & E-commerce",
     client: "Astrokama",
     industry: "Astrology & Spiritual Education",
     engagementType: "Web Design & Development",
+    fullStoryHref: "/astrokama-casedetails",
     techStack: [],
   },
   {
