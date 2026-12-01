@@ -154,11 +154,13 @@ export function Reveal({
     children,
     className = "",
     delay = 0,
+    style,
     as: Tag = "div",
 }: {
     children: React.ReactNode;
     className?: string;
     delay?: number;
+    style?: React.CSSProperties;
     as?: keyof JSX.IntrinsicElements;
 }) {
     const ref = useRef<HTMLElement>(null);
@@ -186,7 +188,7 @@ export function Reveal({
         <Comp
             ref={ref}
             className={`reveal ${inView ? "reveal-in" : ""} ${className}`}
-            style={{ transitionDelay: inView ? `${delay}ms` : "0ms" }}
+            style={{ ...style, transitionDelay: inView ? `${delay}ms` : "0ms" }}
         >
             {children}
         </Comp>

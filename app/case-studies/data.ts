@@ -104,23 +104,25 @@ export const caseStudies: CaseStudy[] = [
     techStack: [],
   },
   {
-    // TODO: add results figures, industry, duration, story and tech stack.
+    // TODO: add results figures and tech stack.
     slug: "co-build",
     category: "Web App",
-    tag: "Web App",
-    tagColor: "bg-sky-50 text-sky-600 border-sky-100",
-    title: "Interactive Web App for Co Build",
-    heroTitle: "An Interactive 3D Web App for Co Build",
+    tag: "PropTech Web App",
+    tagColor: "bg-orange-50 text-orange-600 border-orange-100",
+    title: "Real Estate Investment Platform & Simulator for Co Build",
+    heroTitle: "A Bilingual Real Estate Investment Platform for Co Build",
     description:
-      "Designed and developed Co Build's web app, with interactive 3D building views, AR support, light and dark themes and secure user login.",
+      "Built Co Build's English and Arabic investment platform with invite-only access, project discovery, an investment dashboard, the COBUILD Simulator and an admin panel.",
     heroDescription:
-      "A modern web app that brings buildings to life with interactive 3D models and AR, built to grow with Co Build.",
+      "A platform where people discover construction projects, follow funding and progress, and try investing with demo coins in the COBUILD Simulator.",
     metrics: [],
     image: "/case-studies/co-build.png",
     imageFit: "cover",
-    services: "Web App, UI/UX Design, 3D & AR",
+    services: "Web App, Admin Panel, UI/UX Design",
     client: "Co Build",
+    industry: "Real Estate & PropTech",
     engagementType: "Web App Development",
+    fullStoryHref: "/cobuild-casedetails",
     techStack: [],
   },
   {
@@ -162,6 +164,27 @@ export const caseStudies: CaseStudy[] = [
     services: "Design & Development",
     client: "Maharaja Whiteline",
     industry: "Home Appliances",
+    techStack: [],
+  },
+  {
+    // TODO: add results figures, duration, story, tech stack and live URL.
+    slug: "chitravali",
+    category: "E-commerce",
+    tag: "Art E-commerce",
+    tagColor: "bg-orange-50 text-orange-600 border-orange-100",
+    title: "Art Gallery & Stock Image Store for Chitravali",
+    heroTitle: "An Online Art Gallery & Stock Image Store for Chitravali",
+    description:
+      "Built Chitravali's e-commerce website for buying curated original and vintage Indian artworks and licensing premium stock images, with instant downloads and secure checkout.",
+    heroDescription:
+      "One store for physical art and digital images: curated Indian artworks shipped to the door, and high-res stock images ready to download right after purchase.",
+    image: "/case-studies/chitravali.png",
+    imageFit: "cover",
+    metrics: [],
+    services: "E-commerce Website, UI/UX Design",
+    client: "Chitravali",
+    industry: "Art & Stock Images",
+    engagementType: "E-commerce Design & Development",
     techStack: [],
   },
 ];

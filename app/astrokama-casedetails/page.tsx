@@ -458,7 +458,7 @@ export default function Page() {
                             <ol className="space-y-3.5">
                                 {bookingSteps.map((step, i) => (
                                     <li key={step} className="flex gap-3">
-                                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#3B0A2A] text-[11px] font-bold text-amber-400">
+                                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-amber-400" style={{ background: "#3B0A2A" }}>
                                             {i + 1}
                                         </span>
                                         <p className="pt-0.5 text-[13px] leading-relaxed text-[#4C4F5B]">{step}</p>
@@ -486,7 +486,7 @@ export default function Page() {
 
             {/* STUDENT JOURNEY (dark banner) */}
             <section className={SECTION}>
-                <Reveal className="rounded-2xl bg-[#3B0A2A] px-6 py-10 sm:px-12">
+                <Reveal style={{ background: "#3B0A2A" }} className="rounded-2xl px-6 py-10 sm:px-12">
                     <p className="mb-3 text-[11px] font-bold tracking-widest text-amber-400">LEARNING MANAGEMENT SYSTEM</p>
                     <h2 className="text-2xl font-extrabold text-white sm:text-3xl">The Student Journey</h2>
                     <p className="mt-3 max-w-lg text-[13px] leading-relaxed text-white/55">
@@ -633,7 +633,7 @@ export default function Page() {
 
             {/* CTA */}
             <section className={SECTION}>
-                <Reveal className="relative flex min-h-[260px] flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl bg-[#3B0A2A] px-6 py-10 sm:flex-row sm:items-center sm:px-12">
+                <Reveal style={{ background: "#3B0A2A" }} className="relative flex min-h-[260px] flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl px-6 py-10 sm:flex-row sm:items-center sm:px-12">
                     <div className="max-w-xl">
                         <h3 className="text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
                             Ready to run your practice online?
