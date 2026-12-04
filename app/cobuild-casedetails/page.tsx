@@ -6,6 +6,8 @@ import { WHATSAPP_URL } from "@/lib/contact";
 
 /* Brand colours taken from the Co Build app: black with a bright orange accent. */
 
+const SIMULATOR_URL = "https://cobuild-simulator-frontend.vercel.app";
+
 /* ---- Key figures (scope facts, not results) ---- */
 const stats = [
     { value: "2", label: "Languages", sub: "English & Arabic" },
@@ -247,16 +249,18 @@ export default function Page() {
 
                         <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                             <a
-                                href="#features"
+                                href={SIMULATOR_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="whitespace-nowrap rounded-full bg-orange-600 px-5 sm:px-6 py-3 text-sm font-semibold text-white shadow-md transition-transform duration-200 hover:-translate-y-0.5 hover:bg-orange-700 active:translate-y-0"
                             >
-                                Explore the Platform ↓
+                                Try the Live Simulator ↗
                             </a>
                             <a
-                                href="#simulator"
+                                href="#features"
                                 className="whitespace-nowrap rounded-full border border-gray-300 bg-white px-5 sm:px-6 py-3 text-sm font-semibold text-[#33353F] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-gray-50 active:translate-y-0"
                             >
-                                See the Simulator ⧉
+                                Explore the Platform ↓
                             </a>
                         </div>
                     </div>
@@ -420,6 +424,15 @@ export default function Page() {
                                 The simulator uses the same Project Discovery experience as the live platform, so users
                                 learn exactly how real investing will work.
                             </p>
+
+                            <a
+                                href={SIMULATOR_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-5 inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-[13px] font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+                            >
+                                Try the COBUILD Simulator <span aria-hidden="true">↗</span>
+                            </a>
                         </Reveal>
                     </div>
                 </div>

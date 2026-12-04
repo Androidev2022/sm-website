@@ -6,6 +6,8 @@ import { WHATSAPP_URL } from "@/lib/contact";
 
 /* Brand colours taken from the Astrokama site: deep plum (#3B0A2A) with gold highlights. */
 
+const LIVE_URL = "https://astrokama.com/";
+
 /* ---- Key figures (scope facts, not results) ---- */
 const stats = [
     { value: "3", label: "Integrated Systems", sub: "Website, LMS & store" },
@@ -275,16 +277,19 @@ export default function Page() {
 
                         <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                             <a
-                                href="#systems"
-                                className="whitespace-nowrap rounded-full bg-[#9D174D] px-5 sm:px-6 py-3 text-sm font-semibold text-white shadow-md transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#831843] active:translate-y-0"
+                                href={LIVE_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="whitespace-nowrap rounded-full px-5 sm:px-6 py-3 text-sm font-semibold text-white shadow-md transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
+                                style={{ background: "#9D174D" }}
                             >
-                                Explore the Platform ↓
+                                View Live Site ↗
                             </a>
                             <a
-                                href="#booking"
+                                href="#systems"
                                 className="whitespace-nowrap rounded-full border border-gray-300 bg-white px-5 sm:px-6 py-3 text-sm font-semibold text-[#33353F] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-gray-50 active:translate-y-0"
                             >
-                                See the Booking Flow ⧉
+                                Explore the Platform ↓
                             </a>
                         </div>
                     </div>

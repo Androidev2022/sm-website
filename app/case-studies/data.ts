@@ -94,7 +94,7 @@ export const caseStudies: CaseStudy[] = [
     heroDescription:
       "A centralised construction project management and site operations platform, from leads and quotations to daily site reports and management dashboards.",
     metrics: [],
-    image: "/case-studies/ufs.png",
+    image: "/case-studies/ufs-showcase.jpg",
     imageFit: "cover",
     services: "Website, Mobile App, UI/UX Design",
     client: "UFS Unified Systems",
@@ -123,6 +123,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Real Estate & PropTech",
     engagementType: "Web App Development",
     fullStoryHref: "/cobuild-casedetails",
+    liveUrl: "https://cobuild-simulator-frontend.vercel.app",
     techStack: [],
   },
   {
@@ -137,7 +138,7 @@ export const caseStudies: CaseStudy[] = [
       "Turned Astrokama's astrology website into one platform for consultation booking, astrology courses and student fees, articles and an online store, run from a single admin panel.",
     heroDescription:
       "One platform for learning and guidance: astrology courses with a dedicated student corner, plus an online form to book a consultation with Astrologer Suvendu Paul.",
-    image: "/case-studies/astrokama.jpg",
+    image: "/case-studies/astrokama-showcase.jpg",
     imageFit: "cover",
     metrics: [],
     services: "Website, LMS, Booking & E-commerce",
@@ -145,6 +146,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "Astrology & Spiritual Education",
     engagementType: "Web Design & Development",
     fullStoryHref: "/astrokama-casedetails",
+    liveUrl: "https://astrokama.com/",
     techStack: [],
   },
   {
